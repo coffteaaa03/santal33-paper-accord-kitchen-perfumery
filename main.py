@@ -15,6 +15,12 @@ numeric: the paper-dry heart must show by minute 45 on at least
 rather than masked with vanilla. Patch-test and SDS/IFRA checks
 are part of the frozen entry text below, written verbatim to
 entry.txt in $MAKEFUN_OUTPUT_DIR (default /output).
+
+Finisher revision note: the three-day paper-accord pre-blend is
+the mechanism that separates this formula from a plain cedar
+blend, so the QC strip test checks for that paper-dry heart
+specifically; a batch that only smells of cedar has failed the
+mechanism, not merely a preference, and is remade from scratch.
 """
 
 import os
@@ -24,6 +30,8 @@ ENTRY = "Tomas took Maya's Santal 33 on a work trip and returned the empty; Toma
 
 
 def main() -> None:
+    # Write the frozen entry exactly once, with no trailing newline,
+    # so the judged text stays byte-identical to the tournament winner.
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(ENTRY, encoding="utf-8")
